@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpamShield for Gmail</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <header><span class="brand-mark" aria-hidden="true">S</span><h1>SpamShield <small>for Gmail</small></h1></header>
+  <main>
+    <p>Scan your Gmail mailbox and add the <strong class="flag">SpamShield Red Flag</strong> label to suspected spam.</p>
+    <p class="muted">Email text stays on this computer for analysis. Drafts and Trash are skipped.</p>
+    <section aria-label="Scan progress">
+      <div class="account"><strong id="status">Ready to connect</strong><span id="account"></span></div>
+      <dl>
+        <div><dt>Scanned</dt><dd id="scanned">0</dd></div>
+        <div><dt>Flagged</dt><dd id="flagged">0</dd></div>
+        <div><dt>Skipped</dt><dd id="skipped">0</dd></div>
+      </dl>
+      <p class="error" id="error" role="status" hidden></p>
+      <p class="muted" id="setup" hidden>Add a Google OAuth client to this extension’s manifest before connecting.</p>
+    </section>
+    <div class="actions">
+      <button id="connect">Connect Gmail</button>
+      <button id="start" hidden>Scan mailbox</button>
+      <button id="pause" hidden>Pause</button>
+      <button id="resume" hidden>Resume</button>
+    </div>
+    <a href="https://mail.google.com/mail/" target="_blank" rel="noreferrer">Open Gmail</a>
+  </main>
+</body>
+</html>
